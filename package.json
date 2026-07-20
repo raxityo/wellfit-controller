@@ -1,0 +1,106 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "wellfit-controller",
+  "title": "WELLFIT Controller",
+  "description": "Control a WELLFIT walking pad directly over Bluetooth.",
+  "icon": "icon.png",
+  "author": "rax",
+  "categories": [
+    "Productivity"
+  ],
+  "license": "MIT",
+  "platforms": [
+    "macOS"
+  ],
+  "commands": [
+    {
+      "name": "control-walking-pad",
+      "title": "Control Walking Pad",
+      "description": "View current status and control the WELLFIT walking pad",
+      "mode": "view"
+    },
+    {
+      "name": "walking-session",
+      "title": "Walking Pad Session",
+      "subtitle": "WELLFIT",
+      "description": "Show walking-pad status and controls in the menu bar",
+      "mode": "menu-bar",
+      "interval": "10s"
+    },
+    {
+      "name": "start-walking",
+      "title": "Start Walking Pad",
+      "description": "Start the walking pad after a safety confirmation",
+      "mode": "no-view"
+    },
+    {
+      "name": "pause-walking",
+      "title": "Pause Walking Pad",
+      "description": "Pause the walking pad",
+      "mode": "no-view"
+    },
+    {
+      "name": "stop-walking",
+      "title": "Stop Walking Pad",
+      "description": "Immediately stop the walking pad",
+      "mode": "no-view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "speedUnit",
+      "title": "Display Speed In",
+      "description": "Choose the unit used by the dashboard and speed presets",
+      "type": "dropdown",
+      "required": true,
+      "default": "mph",
+      "data": [
+        {
+          "title": "Miles per hour",
+          "value": "mph"
+        },
+        {
+          "title": "Kilometers per hour",
+          "value": "kmh"
+        }
+      ]
+    },
+    {
+      "name": "startSpeedKmh",
+      "title": "Starting Speed (km/h)",
+      "description": "Applied shortly after Start; 1.0 km/h is about 0.6 mph",
+      "type": "textfield",
+      "required": true,
+      "default": "1.0"
+    },
+    {
+      "name": "maxSpeedKmh",
+      "title": "Safety Maximum (km/h)",
+      "description": "The extension refuses speed requests above this value",
+      "type": "textfield",
+      "required": true,
+      "default": "6.0"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "1.104.23"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "2.2.0",
+    "@types/node": "22.19.17",
+    "@types/react": "19.0.10",
+    "eslint": "10.7.0",
+    "prettier": "3.9.5",
+    "react-devtools": "6.1.1",
+    "typescript": "5.9.3",
+    "vitest": "4.1.10"
+  },
+  "scripts": {
+    "build:native": "mkdir -p .build/swift-module-cache && swiftc -module-cache-path .build/swift-module-cache -O -framework CoreBluetooth -framework Foundation native/wellfit-ble.swift -o assets/wellfit-ble",
+    "build": "npm run build:native && ray build -e dist",
+    "dev": "npm run build:native && ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "test": "vitest run"
+  }
+}

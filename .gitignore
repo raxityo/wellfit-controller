@@ -1,0 +1,15 @@
+node_modules
+dist
+.build
+.DS_Store
+work
+outputs
+
+.env
+.env.*
+.npmrc
+*.key
+*.pem
+*.p12
+*.pfx
+*.mobileprovision
